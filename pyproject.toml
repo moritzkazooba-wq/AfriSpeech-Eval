@@ -12,6 +12,7 @@ dependencies = [
     "pydantic>=2.6",
     "jiwer>=3.0",
     "httpx>=0.26",
+    "torchcodec>=0.10.0",
 ]
 
 [project.optional-dependencies]
