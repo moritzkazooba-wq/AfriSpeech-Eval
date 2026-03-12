@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allowedTools": [
+      "Read", "Write", "Glob", "Grep",
+      "Bash(uv *)", "Bash(python *)", "Bash(git *)",
+      "Bash(ruff *)", "Bash(mypy *)", "Bash(pytest *)",
+      "Bash(docker *)", "Bash(ffmpeg *)",
+      "Bash(mkdir *)", "Bash(cp *)", "Bash(mv *)",
+      "Bash(cat *)", "Bash(ls *)", "Bash(find *)",
+      "Bash(make *)", "Bash(curl *)"
+    ]
+  }
+}

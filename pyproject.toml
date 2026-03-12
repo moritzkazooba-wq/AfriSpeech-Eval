@@ -1,0 +1,87 @@
+[project]
+name = "afrispeech-eval"
+version = "0.1.0"
+description = "ASR benchmark, fine-tuning, and inference economics for West African languages"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.2",
+    "torchaudio>=2.2",
+    "numpy>=1.26",
+    "pydub>=0.25",
+    "structlog>=24.1",
+    "pydantic>=2.6",
+    "jiwer>=3.0",
+    "httpx>=0.26",
+]
+
+[project.optional-dependencies]
+ml-core = [
+    "transformers>=4.38",
+    "datasets>=2.17",
+    "accelerate>=0.27",
+    "peft>=0.8",
+]
+ml-extras = [
+    "faster-whisper>=1.0; sys_platform == 'linux'",
+    "bitsandbytes>=0.42; sys_platform == 'linux'",
+    "onnxruntime>=1.17",
+]
+api = [
+    "fastapi>=0.109",
+    "strawberry-graphql>=0.219",
+    "uvicorn>=0.27",
+    "prometheus-fastapi-instrumentator>=6.1",
+]
+vis = ["matplotlib>=3.8"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "mypy>=1.8",
+    "ruff>=0.4",
+    "httpx>=0.26",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu124", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'linux'" },
+]
+torchaudio = [
+    { index = "pytorch-cu124", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.pytest.ini_options]
+markers = [
+    "unit: no network, GPU, or optional deps",
+    "integration: may need network or codecs",
+    "gpu: requires CUDA",
+]
+testpaths = ["tests"]
